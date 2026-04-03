@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Normandie — Ihre Reise nach Maß</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="grain-overlay"></div>
+    
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">⚜</div>
+                <div class="logo-text">
+                    <div class="logo-title">Normandie</div>
+                    <div class="logo-subtitle">Collection Voyage</div>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <a href="#" class="nav-link active">Reiseplaner</a>
+                <a href="#" class="nav-link">Inspiration</a>
+                <a href="#" class="nav-link">Kontakt</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Ihre Reise nach Maß</h1>
+            <p class="hero-subtitle">Entdecken Sie die verborgenen Schätze der Normandie</p>
+            <div class="hero-divider"></div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content" id="selectionView">
+        <div class="container">
+            <!-- Intro Text -->
+            <div class="intro-section">
+                <p class="intro-text">
+                    Kuratieren Sie Ihre persönliche Kollektion an unvergesslichen Momenten.
+                    Wählen Sie aus unseren handverlesenen Erlebnissen und lassen Sie uns
+                    Ihre perfekte Route durch die Normandie gestalten.
+                </p>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="category-filter">
+                <div class="filter-label">Kategorie</div>
+                <div class="category-buttons" id="categoryButtons"></div>
+            </div>
+
+            <!-- Activities Grid -->
+            <div class="activities-grid" id="activitiesGrid"></div>
+        </div>
+    </main>
+
+    <!-- Itinerary View -->
+    <section class="itinerary-view hidden" id="itineraryView">
+        <div class="container">
+            <button class="back-button" id="backButton">
+                <span class="back-arrow">←</span>
+                <span>Zurück zur Auswahl</span>
+            </button>
+
+            <div class="itinerary-header">
+                <h2 class="itinerary-title">Ihre persönliche Route</h2>
+                <p class="itinerary-subtitle">Eine Reise durch die Zeit und Schönheit der Normandie</p>
+            </div>
+
+            <div class="itinerary-layout">
+                <!-- Map -->
+                <div class="map-container">
+                    <div class="map-header">
+                        <h3 class="map-title">Ihre Route</h3>
+                        <div class="map-legend">
+                            <span class="legend-item">
+                                <span class="legend-dot"></span>
+                                <span class="legend-text">Ausgewählte Orte</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="map-canvas" id="mapCanvas">
+                        <svg class="route-svg" id="routeSvg"></svg>
+                        <div class="map-markers" id="mapMarkers"></div>
+                        <div class="map-watermark">Normandie</div>
+                    </div>
+                </div>
+
+                <!-- Itinerary List -->
+                <div class="itinerary-list-container">
+                    <div class="itinerary-list" id="itineraryList"></div>
+                    
+                    <!-- Summary -->
+                    <div class="itinerary-summary" id="itinerarySummary"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Selection Summary (Fixed Bottom Bar) -->
+    <div class="selection-summary hidden" id="selectionSummary">
+        <div class="summary-content">
+            <div class="summary-stats">
+                <div class="summary-stat">
+                    <div class="stat-label">Ausgewählt</div>
+                    <div class="stat-value" id="selectedCount">0</div>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-stat">
+                    <div class="stat-label">Geschätzte Kosten</div>
+                    <div class="stat-value" id="totalCost">0€</div>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-stat">
+                    <div class="stat-label">Gesamtdauer</div>
+                    <div class="stat-value" id="totalDuration">0h</div>
+                </div>
+            </div>
+            <button class="generate-button" id="generateButton">
+                <span>Reise gestalten</span>
+                <span class="button-arrow">→</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div class="modal-overlay hidden" id="modalOverlay">
+        <div class="modal-content" id="modalContent">
+            <button class="modal-close" id="modalClose">✕</button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
